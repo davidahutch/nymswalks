@@ -1,7 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <module type="WEB_MODULE" version="4">
   <component name="NewModuleRootManager">
-    <content url="file://$MODULE_DIR$" />
+    <content url="file://$MODULE_DIR$">
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/composer" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/fig/http-message-util" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/heroku/heroku-buildpack-php" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/laravel/serializable-closure" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/monolog/monolog" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/nikic/fast-route" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/php-di/invoker" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/php-di/php-di" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/php-di/slim-bridge" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/psr/container" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/psr/http-factory" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/psr/http-message" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/psr/http-server-handler" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/psr/http-server-middleware" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/psr/log" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/ralouphie/getallheaders" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/slim/psr7" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/slim/slim" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/slim/twig-view" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/symfony/deprecation-contracts" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/symfony/polyfill-ctype" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/symfony/polyfill-mbstring" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/symfony/polyfill-php80" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/symfony/polyfill-php81" />
+      <excludeFolder url="file://$MODULE_DIR$/nyms_site_unused/vendor/twig/twig" />
+    </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
