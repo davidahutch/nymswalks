@@ -3,7 +3,7 @@
 include "../filters/filter_factory.php";
 
 //$mysqli = new mysqli('localhost', 'root', '', 'walkie');
-$mysqli = new mysqli('db5017888535.hosting-data.io', 'dbu5511399', 'A>2YV4nCN=;Jmzt', 'dbs14249711') or die(mysqli_connect_error($mysqli));
+$mysqli = new mysqli('db5017888535.hosting-data.io', 'dbu5511399', 'A>2YV4nCN=;Jmzt', 'dbs14249711') or die(mysqli_connect_error());
 
 $page = 1;
 $from_date = null;
@@ -186,7 +186,7 @@ function getAllParksList()
             $park["type"] = $row["City"] == "New York" ? "nyc" : "non_nyc";
             if ($park["type"] == "nyc") {
                 $_SESSION['nyc_parks'][] = $park;
-            } elseif ($park["type"] == "non_nyc") {
+            } else {
                 $_SESSION['non_nyc_parks'][] = $park;
             }
             if ((int)$row['WalkCount'] < 10) {
@@ -274,7 +274,7 @@ function getFilteredMushroomsList()
     return $mushrooms_list;
 }
 
-function getListString($items, $searchable_list, $truncate)
+function getListString($items, $searchable_list, $truncate): string
 {
     $list_str = "";
     foreach ($items as $item) {
@@ -301,7 +301,7 @@ function getItemName($item_id, $searchable_list)
     return "! missing name for item " . $item_id . "!";
 }
 
-function update_parameters($updates)
+function update_parameters($updates): string
 {
     $params_array = $_GET;
     foreach ($updates as $update_key => $update_value) {
@@ -341,11 +341,11 @@ function update_parameters($updates)
         $sorted_params['page'] = $params_array['page'];
     }
 
-    return http_build_query($sorted_params, '', null);
+    return http_build_query($sorted_params);
 }
 
 /**** page builder functions   ************************************************************************************/
-function add_document_head($title)
+function add_document_head($title): void
 {
     ?>
     <head>
@@ -363,7 +363,7 @@ function add_document_head($title)
     <?php
 }
 
-function add_page_header($title)
+function add_page_header($title): void
 {
     ?>
     <nav class="nyms_nav">
@@ -378,7 +378,7 @@ function add_page_header($title)
     <?php
 }
 
-function addSideNav($filters, $settings)
+function addSideNav($filters, $settings): void
 {
     $tables = array(
         'broad groups' => 'broadgroups',
@@ -437,7 +437,7 @@ function addSideNav($filters, $settings)
             <div class="nyms_form_group">
                 <input type=hidden name="current_perspective" id="current_perspective"
                        value= <?php echo getPerspective(); ?>>
-                <select class="nyms_select" name='view_perspective' id='view_perspective' value='view_perspective'>
+                <select class="nyms_select" name='view_perspective' id='view_perspective'>
                     <?php foreach ($perspectives as $key => $value) {
                         if ($value == $_SESSION['perspective']) { ?>
                             <option value="<?php echo $value ?>"
@@ -534,7 +534,7 @@ function addSideNav($filters, $settings)
     <?php
 }
 
-function getPerspective()
+function getPerspective(): string
 {
     $params = explode("&", "{$_SERVER['QUERY_STRING']}");
     foreach ($params as $param) {
@@ -566,11 +566,11 @@ function addScripts()
     <?php
 }
 
-function get_table_description($table_name, $is_filtered, $items)
+function get_table_description($table_name, $is_filtered, $items): string
 {
     global $total_records;
     global $page;
-    $rows_per_page = getRowsPerPage();;
+    $rows_per_page = getRowsPerPage();
     $title = "";
     if (!empty($table_name)) {
         $title = $table_name . ", ";
@@ -587,7 +587,7 @@ function get_table_description($table_name, $is_filtered, $items)
     return $title;
 }
 
-function add_pagination($php_page)
+function add_pagination($php_page): void
 {
     $rows_per_page = getRowsPerPage();
     global $page;
@@ -632,7 +632,7 @@ function add_pagination($php_page)
     }
 }
 
-function build_pagination_link($php_page, $updates, $text)
+function build_pagination_link($php_page, $updates, $text): void
 {
     $page_link = update_parameters($updates);
     $link = "<li class=\"page-item\"><a class=\"pagination_link\" href=\"$php_page?$page_link\">$text</a></li>";
@@ -660,7 +660,7 @@ function process_order_by($items, $default_order_by)
     return $items;
 }
 
-function sortByYearColumn($item1, $item2)
+function sortByYearColumn($item1, $item2): int
 {
     $year = substr($_GET['order_by'], 6);
     $count1 = $item1['years'][$year]['count'];
@@ -672,7 +672,7 @@ function sortByYearColumn($item1, $item2)
     return ($_GET['order'] == 'desc') ? $comparison : 0 - $comparison;
 }
 
-function sortByMonthColumn($item1, $item2)
+function sortByMonthColumn($item1, $item2): int
 {
     $month = substr($_GET['order_by'], 7);
     $count1 = $item1['months'][$month];
@@ -684,7 +684,7 @@ function sortByMonthColumn($item1, $item2)
     return ($_GET['order'] == 'desc') ? $comparison : 0 - $comparison;
 }
 
-function build_sorter_link($php_page, $column, $column_name)
+function build_sorter_link($php_page, $column, $column_name): void
 {
     $sort_arrow = isset($_GET['order_by']) && ($_GET['order_by'] == $column)
     && ($_GET['order'] == 'desc') ? "▴" : "▾";
@@ -700,11 +700,11 @@ function build_sorter_link($php_page, $column, $column_name)
         . $column_name . " " . $sort_arrow . '</a>';
 }
 
-function adjust_period_start_month($items)
+function adjust_period_start_month($items): array
 {
     $adjusted_items = array();
     if (sizeof($items) > 0) {
-        $start_period_month = isset($_SESSION['period_start_month']) ? $_SESSION['period_start_month'] : 1;
+        $start_period_month = $_SESSION['period_start_month'] ?? 1;
         $adjustment = array_search($start_period_month, array_keys($items[0]['months']));
         $shortMonthNames = array();
         for ($i = 0; $i < 12; $i++) {
@@ -728,7 +728,7 @@ function adjust_period_start_month($items)
     return $adjusted_items;
 }
 
-function getShortMonthNames()
+function getShortMonthNames(): array
 {
     $shortMonthNames = array();
     for ($i = 1; $i <= 12; $i++) {
@@ -737,13 +737,14 @@ function getShortMonthNames()
     return $shortMonthNames;
 }
 
-function getRowsPerPage(){
-    $rows_per_page_index = isset($_SESSION['rows_per_page']) ? $_SESSION['rows_per_page'] : 1;
+function getRowsPerPage(): int
+{
+    $rows_per_page_index = $_SESSION['rows_per_page'] ?? 1;
     $row_counts = array(16, 25, 50, 100, 200);
     return $row_counts[$rows_per_page_index - 1];
 }
 
-function paginate_items($items)
+function paginate_items($items): array
 {
     $rows_per_page = getRowsPerPage();
     global $total_records;
@@ -759,7 +760,7 @@ function paginate_items($items)
     return array_slice($items, $calc_page, $rows_per_page);
 }
 
-function getSpInclusions()
+function getSpInclusions(): array
 {
     global $mysqli;
     $query = "SELECT * FROM sp_inclusions";
@@ -774,10 +775,9 @@ function getSpInclusions()
     return $sp_inclusions;
 }
 
-function collate_years($items)
+function collate_years($items): array
 {
-    $time_data_period = isset($_SESSION["time_data_period_years"]) ?
-        $_SESSION["time_data_period_years"] : 1;
+    $time_data_period = $_SESSION["time_data_period_years"] ?? 1;
 
     $collated_items = array();
     foreach ($items as $item) {
@@ -811,49 +811,12 @@ function collate_years($items)
     return $collated_items;
 }
 
-function collate_years2($items)
-{
-    $time_data_period = isset($_SESSION["time_data_period_years"]) ?
-        $_SESSION["time_data_period_years"] : 1;
-
-    $collated_items = array();
-    foreach ($items as $item) {
-        $years = array_keys($item['years']);
-        $final_year = $years[count($years) - 1];
-
-        $collated_item_data = array();
-        $collated_item_data['id'] = $item['id'];
-        $collated_item_data['name'] = $item['name'];
-        $collated_item_data['years'] = array();
-
-        $counter = 1;
-        foreach ($years as $year) {
-            if ($counter == 1) {
-                $first_period_year = $year;
-                $period_total = 0;
-            }
-
-            $counter++;
-            $period_total += $item['years'][$year];
-
-            if (($counter == $time_data_period + 1) || ($year == $final_year)) {
-                $period = $time_data_period > 1 ? $first_period_year . "-" . $year : $first_period_year;
-                $collated_item_data['years'][$period]['count'] = $period_total;
-                $counter = 1;
-            }
-        }
-        $collated_items[] = $collated_item_data;
-    }
-    return $collated_items;
-}
-
-function collate_months($items)
+function collate_months($items): array
 {
     $collated_items = array();
 
     if (sizeof($items) > 0) {
-        $months_in_period = isset($_SESSION["time_data_period_months"]) ?
-            $_SESSION["time_data_period_months"] : 1;
+        $months_in_period = $_SESSION["time_data_period_months"] ?? 1;
         $month_names = array_keys($items[0]['months']);
         $final_month_name = $month_names[count($month_names) - 1];
 
@@ -872,8 +835,8 @@ function collate_months($items)
                 $period_total += $item['months'][$month_name];
                 if (($counter == $months_in_period + 1) || ($month_name == $final_month_name)) {
 
-                    $column_name = $months_in_period == 1 ?
-                        $month_name : $first_month_in_period . "-" . $month_name;
+                    $column_name = ($months_in_period == 1) ?
+                        $month_name : ($first_month_in_period . "-" . $month_name);
 
                     $collated_item_data['months'][$column_name] = $period_total;
                     $counter = 1;
@@ -885,7 +848,7 @@ function collate_months($items)
     return $collated_items;
 }
 
-function getDivisor()
+function getDivisor(): int
 {
     $from_year = (isset($_SESSION["from_year"])) ? intval($_SESSION["from_year"]) : 2009;
     $to_year = (isset($_SESSION["to_year"])) ? intval($_SESSION["to_year"]) : intval(date("Y"));
@@ -931,7 +894,7 @@ function applyAverages($items)
     return $items;
 }
 
-function add_months_summary($items)
+function add_months_summary($items): array
 {
     $items_with_average = array();
 
@@ -957,7 +920,7 @@ function add_months_summary($items)
     return $items_with_average;
 }
 
-function add_years_summary($items, $divisor)
+function add_years_summary($items, $divisor): array
 {
     $items_with_average = array();
 
@@ -982,7 +945,7 @@ function add_years_summary($items, $divisor)
     return $items_with_average;
 }
 
-function getAllObservations()
+function getAllObservations(): array
 {
     global $mysqli;
     $query = "SELECT o.ObservationID, o.MushroomID, o.WalkId, o.ParkID, w.walkDate, p.ParkName, m.Genus, m.Species,
@@ -1008,7 +971,7 @@ function getAllObservations()
     return $observations;
 }
 
-function getAllParks()
+function getAllParks(): array
 {
     global $mysqli;
     $query = "SELECT p.parkID, p.ParkName, w.WalkID, w.walkDate,
@@ -1033,7 +996,7 @@ function getAllParks()
     return $results;
 }
 
-function getAllMushrooms()
+function getAllMushrooms(): array
 {
     global $mysqli;
 
@@ -1076,4 +1039,22 @@ function getAllParkSpecies()
         $_SESSION["park_species"] = $parks_species;
     }
     return $_SESSION["park_species"];
+}
+
+function writeMushroomTable($mushrooms, $yr_keys, $col_width): void
+{
+    foreach ($mushrooms as $mushroom) { ?>
+        <tr>
+            <td style="width: 25%;">
+                <a href="../mushrooms/mushroom.php?perspective=tseriesdata&mushroom_id=<?php echo $mushroom['id'] . '&page=1'; ?>">
+                    <?php echo $mushroom['name']; ?></a>
+            </td>
+            <?php foreach ($yr_keys as $year) {
+                echo '<td style="width: ' . $col_width . '%">' . $mushroom['years'][$year]['count'] . '</td>';
+            } ?>
+            <?php echo '<td style="width: ' . $col_width . '%">' . $mushroom['obs_count'] . '</td>' ?>
+            <?php echo '<td style="width: ' . $col_width . '%">' . number_format($mushroom['obs_avg'], 2) . '</td>' ?>
+
+        </tr>
+    <?php }
 }

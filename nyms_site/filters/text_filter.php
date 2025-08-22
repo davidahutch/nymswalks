@@ -14,7 +14,7 @@ function show_text_filter()
                     <div class="form-group">
 
                         <input type="text" id="text_filter" name="text_filter"
-                               style="width: 150px; height: 24px; padding: 0px;"
+                               class="nyms_text_input"
                                value="enter text"
                                class="form-control"
                                autofocus>

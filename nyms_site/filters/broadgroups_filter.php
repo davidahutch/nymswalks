@@ -24,7 +24,6 @@ function show_broadgroups_filter()
                     <button class="nyms_btn" type="submit" onclick="showLoadingMessage()">apply</button>
                     <br>
                     <br>
-
                     <input type="hidden" name="all_broadgroups" value="0"/>
                     <input type="checkbox" name="all_broadgroups" id="all_broadgroups"
                            value="all_broadgroups" <?php echo $all_broadgroups ? 'checked="true"' : '' ?>

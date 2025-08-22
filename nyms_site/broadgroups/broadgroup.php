@@ -79,21 +79,7 @@ function showBroadGroupTSeriesData()
                 <th><?php build_sorter_link("broadgroup.php?", "obs_count", "All"); ?></th>
                 <th><?php build_sorter_link("broadgroup.php?", "obs_avg", "Avg"); ?></th>
             </thead>
-            <?php foreach ($mushrooms as $mushroom) {
-                ?>
-                <tr>
-                    <td style="width: 25%;">
-                        <a href="../mushrooms/mushroom.php?perspective=tseriesdata&mushroom_id=<?php echo $mushroom['id'] . '&page=1'; ?>">
-                            <?php echo $mushroom['name']; ?></a>
-                    </td>
-                    <?php foreach ($yr_keys as $year) {
-                        echo '<td style="width: ' . $col_width . '%">' . $mushroom['years'][$year]['count'] . '</td>';
-                    } ?>
-                    <?php echo '<td style="width: ' . $col_width . '%">' . $mushroom['obs_count'] . '</td>' ?>
-                    <?php echo '<td style="width: ' . $col_width . '%">' . number_format($mushroom['obs_avg'], 2) . '</td>' ?>
-
-                </tr>
-            <?php } ?>
+            <?php writeMushroomTable($mushrooms, $yr_keys, $col_width); ?>
         </table>
         <?php
         add_pagination("broadgroup.php"); ?>

@@ -36,20 +36,6 @@
     100% { transform: rotate(360deg); }
 }
 
-.sort_order {
-    display: inline;
-    padding: 0;
-    border: 0;
-    font: inherit;
-    cursor: pointer;
-    background: transparent;
-    color: currentColor;
-}
-
-.arrow_rotation col_sorter {
-    transform: rotate(180deg);
-}
-
 .nyms_table {
     width: 100%;
     max-width: 100%;
@@ -98,36 +84,14 @@
     border: 1px solid #d4d4d4;
 }
 
-.nyms_sidebar_btn {
-    display: inline-block;
-    margin-top: 10px;
-    margin-bottom: 0;
-    font-weight: 400;
-    text-align: center;
-    white-space: nowrap;
-    vertical-align: middle;
-    cursor: pointer;
-    background-image: none;
-    background-color: #e6e6e6;
-    color: #333;
-    border: 1px solid #adadad;
-    border-radius: 3px;
-    padding: 5px 10px;
-    font-size: 14px;
-    line-height: 1;
-    width: 100px;
-}
-
 .nyms_select {
     width: 95%;
-    border: 1px solid;
-    border-color: lightgrey;
+    border: 1px solid lightgrey;
 }
 
 .nyms_select_inline {
     width: 80%;
-    border: 1px solid;
-    border-color: lightgrey;
+    border: 1px solid lightgrey;
 }
 
 .nyms_filter_details {
@@ -167,15 +131,10 @@
     margin-top: 42px;
 }
 
-.nyms_table_row_summary_td {
-    background-color:#bebebe;
-    width: 6%;
-}
-
 .nyms_nav {
-    left: 0px;
+    left: 0;
     position: fixed;
-    top: 0px;
+    top: 0;
     width: 100%;
     z-index: 1000;
 }
@@ -187,9 +146,6 @@
 
 .nyms_sidebar {
     background-color:#ececec;
-    padding-left: 30px;
-    padding-top: 20px;
-    padding-bottom: 5px;
     margin-right: 10px;
     margin-top: 36px;
     height: 100%;
@@ -197,8 +153,7 @@
     overflow: auto;
     position: fixed;
     min-height: 1px;
-    padding-right: 15px;
-    padding-left: 15px;
+    padding: 20px 15px 5px;
     float: left;
     border-right: 2px solid;
     border-right-color: #bebebe;
@@ -219,13 +174,13 @@
 .nyms_sidebar_link {
     font-weight: 400;
     color: #337ab7;
-    border-radius: 0
+    border-radius: 0;
 }
 
-.nyms_sidebar_link, .nyms_sidebar_link.active, .nyms_sidebar_link:active, .nyms_sidebar_link[disabled], fieldset[disabled] .nyms_sidebar_link {
+.nyms_sidebar_link, .nyms_sidebar_link:active, .nyms_sidebar_link[disabled], fieldset[disabled] .nyms_sidebar_link {
     background-color: transparent;
     -webkit-box-shadow: none;
-    box-shadow: none
+    box-shadow: none;
 }
 
 .nyms_sidebar_link, .nyms_sidebar_link:active, .nyms_sidebar_link:focus, .nyms_sidebar_link:hover {
@@ -241,4 +196,10 @@
 .nyms_sidebar_link[disabled]:focus, .nyms_sidebar_link[disabled]:hover, fieldset[disabled] .nyms_sidebar_link:focus, fieldset[disabled] .nyms_sidebar_link:hover {
     color: #777;
     text-decoration: none
+}
+
+.nyms_text_input {
+    width: 150px;
+    height: 24px;
+    padding: 0;
 }
