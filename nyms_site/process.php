@@ -3,7 +3,7 @@
 include "../filters/filter_factory.php";
 
 //$mysqli = new mysqli('localhost', 'root', '', 'walkie');
-$mysqli = new mysqli('db5017888535.hosting-data.io', 'dbu5511399', 'A>2YV4nCN=;Jmzt', 'dbs14249711') or die(mysqli_connect_error());
+$mysqli = new mysqli() or die(mysqli_connect_error());
 
 $page = 1;
 $from_date = null;
