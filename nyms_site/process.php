@@ -1,8 +1,6 @@
 <?php
 
 include "../filters/filter_factory.php";
-
-//$mysqli = new mysqli('localhost', 'root', '', 'walkie');
 $mysqli = new mysqli() or die(mysqli_connect_error());
 
 $page = 1;
